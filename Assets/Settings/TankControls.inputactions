@@ -1,0 +1,146 @@
+{
+  "name": "TankControls",
+  "maps": [
+    {
+      "name": "Tank",
+      "id": "349c2f62-a9c2-48e2-8acb-11bf5e1b8e4b",
+      "actions": [
+        {
+          "name": "Movement",
+          "type": "Value",
+          "id": "b3c22a0d-b8dd-4d12-8ee4-01be2644ccd5",
+          "expectedControlType": "Vector2",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": true
+        },
+        {
+          "name": "Handbreak",
+          "type": "Button",
+          "id": "30a59430-58c0-49b9-8b7b-574a18a5bf68",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "WASD",
+          "id": "02e58a0c-4487-4e10-a8e5-0de5ce986602",
+          "path": "2DVector",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Movement",
+          "isComposite": true,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "up",
+          "id": "5b031351-e3ec-4d14-91e0-992d71b7a7f7",
+          "path": "<Keyboard>/w",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Movement",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "down",
+          "id": "7b261aaf-2695-4fd7-8973-296fbcef3351",
+          "path": "<Keyboard>/s",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Movement",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "left",
+          "id": "346c26a4-6349-41b6-8e5e-187bbe77ceef",
+          "path": "<Keyboard>/a",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Movement",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "right",
+          "id": "79b8d7b9-ed52-4c6a-9708-09e3f833e118",
+          "path": "<Keyboard>/d",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Movement",
+          "isComposite": false,
+          "isPartOfComposite": true
+        },
+        {
+          "name": "",
+          "id": "31d67a2a-7f1e-42ab-8871-5a66591780d2",
+          "path": "<Keyboard>/space",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Handbreak",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    },
+    {
+      "name": "Turret",
+      "id": "ee408226-575a-45c5-9b8a-32b89218dedb",
+      "actions": [
+        {
+          "name": "Focus",
+          "type": "Value",
+          "id": "490d227b-994b-41d9-a52a-5a0f31c6555d",
+          "expectedControlType": "Vector2",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": true
+        },
+        {
+          "name": "Fire",
+          "type": "Button",
+          "id": "6e85f583-8e16-4c9c-8c80-4c9ed18d6933",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        }
+      ],
+      "bindings": [
+        {
+          "name": "",
+          "id": "c975d314-9f22-401a-8962-2b3340d6e8fd",
+          "path": "<Mouse>/delta",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Focus",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "2719a6d6-e644-41ba-a985-23767035e9ed",
+          "path": "<Keyboard>/q",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Fire",
+          "isComposite": false,
+          "isPartOfComposite": false
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}
