@@ -1,0 +1,42 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [csharp-console-casino]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Release build and functional tests
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet-ci
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install .NET SDK 8.0.428
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.428'
+
+      - name: Verify the SDK and operating system
+        run: |
+          $sdk = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $sdk -ne '8.0.428') {
+            throw "Expected .NET SDK 8.0.428, got '$sdk'."
+          }
+          dotnet --info
+
+      - name: Build the Release solution
+        run: dotnet build FinalTask.sln --configuration Release --nologo -warnaserror
+
+      - name: Run functional tests
+        run: dotnet run --project FinalTask.Tests --configuration Release --no-build

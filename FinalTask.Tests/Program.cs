@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 using FinalTask.Casino;
 using FinalTask.Equipment;
@@ -21,7 +23,9 @@ internal static class Program
             ("Storage: missing directory, UTF-8 and replacement", CheckStorage),
             ("Console: new profile, blackjack, save and exit", CheckFirstRun),
             ("Console: relaunch, load and dice", CheckRelaunch),
+            ("Executable: blackjack and dice across two process launches", CheckExecutable),
             ("Bank: win, loss, draw and maximum", CheckBank),
+            ("Console: win, loss and draw settle and save the wager", CheckRoundBalances),
             ("Console: cap and casino insolvency notice", CheckOverflow),
             ("Console: empty bank after game selection", CheckZeroBank),
             ("Console: oversized saved bank and bar message", CheckBar),
@@ -170,6 +174,49 @@ internal static class Program
         Throws<ArgumentOutOfRangeException>(() => profile.Settle(GameResult.Win, 101, out _));
     }
 
+    private static void CheckExecutable()
+    {
+        InTemporaryDirectory(directory =>
+        {
+            var storage = new FileSystemSaveLoadService(directory);
+            string first = RunExecutable(directory, "\nИрина\n0\n1\nнет\n0\n101\n10\n");
+            InOrder(first, "Введите имя", "Имя не может быть пустым", "Выберите игру", "Введите 1 или 2", "Ставка");
+            Equal(3, first.Split("Недопустимая ставка.", StringSplitOptions.None).Length - 1);
+            InOrder(first, "Ставка компьютера — 10", "Компьютер —", "Результат", "До встречи", "Профиль сохранён");
+            PlayerProfile profile = ReadProfile(storage);
+            Equal("Ирина", profile.Name);
+            CheckSavedBalance(first, profile, 100, 10);
+
+            string second = RunExecutable(directory, "2\n1\n");
+            InOrder(second, "Профиль загружен", $"Банк — {profile.Bank}", "Выберите игру",
+                "Ставка компьютера — 1", "сумма", "Результат", "До встречи", "Профиль сохранён");
+            Assert(!second.Contains("Введите имя", StringComparison.Ordinal), "Relaunch asked for a new name.");
+            CheckSavedBalance(second, ReadProfile(storage), profile.Bank, 1);
+        });
+    }
+
+    private static void CheckRoundBalances()
+    {
+        InTemporaryDirectory(directory =>
+        {
+            var storage = new FileSystemSaveLoadService(directory);
+            (GameResult Result, string Message, long Balance)[] cases =
+            [
+                (GameResult.Win, "победа", 107),
+                (GameResult.Loss, "поражение", 93),
+                (GameResult.Draw, "ничья", 100)
+            ];
+            foreach (var (result, message, balance) in cases)
+            {
+                WriteProfile(storage, 100);
+                var casino = new CasinoGame(storage, new FixedOutcomeGame(result), new DiceGame(2, 1, 6));
+                string output = Capture("1\n7\n", casino.StartGame);
+                InOrder(output, $"Результат — {message}.", $"Итоговый банк — {balance} фишек.", "Профиль сохранён");
+                Equal(balance, ReadProfile(storage).Bank);
+            }
+        });
+    }
+
     private static void CheckOverflow()
     {
         InTemporaryDirectory(directory =>
@@ -261,6 +308,40 @@ internal static class Program
             Console.SetIn(previousInput);
             Console.SetOut(previousOutput);
         }
+    }
+
+    private static string RunExecutable(string profileDirectory, string input)
+    {
+        string fileName = OperatingSystem.IsWindows() ? "FinalTask.exe" : "FinalTask";
+        var startInfo = new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory, fileName))
+        {
+            UseShellExecute = false,
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardInputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
+        };
+        startInfo.Environment["FINAL_TASK_PROFILE_DIR"] = profileDirectory;
+
+        using Process process = Process.Start(startInfo)
+            ?? throw new InvalidOperationException("The game process did not start.");
+        Task<string> output = process.StandardOutput.ReadToEndAsync();
+        Task<string> error = process.StandardError.ReadToEndAsync();
+        process.StandardInput.Write(input);
+        process.StandardInput.Close();
+        if (!process.WaitForExit(15_000))
+        {
+            process.Kill();
+            process.WaitForExit();
+            throw new InvalidOperationException("The game did not exit after reading the scripted input.");
+        }
+
+        string errorText = error.GetAwaiter().GetResult();
+        Assert(process.ExitCode == 0, $"The game exited with code {process.ExitCode}: {errorText}");
+        Equal("", errorText);
+        return output.GetAwaiter().GetResult();
     }
 
     private static void InTemporaryDirectory(Action<string> action)
