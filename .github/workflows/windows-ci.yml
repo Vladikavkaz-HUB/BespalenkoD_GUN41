@@ -13,7 +13,6 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     env:
-      DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet-ci
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
     steps:
@@ -24,6 +23,8 @@ jobs:
 
       - name: Install .NET SDK 8.0.428
         uses: actions/setup-dotnet@v5
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet-ci
         with:
           dotnet-version: '8.0.428'
 
