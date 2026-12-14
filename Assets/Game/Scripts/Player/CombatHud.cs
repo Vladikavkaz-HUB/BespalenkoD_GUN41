@@ -13,6 +13,10 @@ public sealed class CombatHud : MonoBehaviour
     internal PlayerPistol Weapon => _pistol;
     internal Damageable PlayerHealth => _playerHealth;
 
+    private ArenaRound _round;
+
+    private void Awake() => _round = GetComponent<ArenaRound>();
+
     private void OnEnable()
     {
         _playerHealth.HealthChanged += ShowHealth;
@@ -32,6 +36,7 @@ public sealed class CombatHud : MonoBehaviour
     private void ShowHealth(int health)
     {
         _healthText.SetText("HP: {0}", health);
+        _round?.ObserveHealth(health);
     }
 
     private void ShowAmmo(int rounds, bool reloading)
@@ -45,5 +50,6 @@ public sealed class CombatHud : MonoBehaviour
     private void ShowKills(int kills)
     {
         _killText.SetText("Kills: {0}", kills);
+        _round?.ObserveKills(kills);
     }
 }
