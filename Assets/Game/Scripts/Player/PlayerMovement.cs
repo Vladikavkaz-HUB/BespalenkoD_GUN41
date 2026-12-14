@@ -48,9 +48,10 @@ public sealed class PlayerMovement : MonoBehaviour
             + Vector3.up * _verticalVelocity;
         _controller.Move(velocity * deltaTime);
 
-        if (direction.sqrMagnitude > 0f)
+        Vector3 facing = _input.IsAiming ? forward : direction;
+        if (facing.sqrMagnitude > 0f)
         {
-            Quaternion target = Quaternion.LookRotation(direction, Vector3.up);
+            Quaternion target = Quaternion.LookRotation(facing, Vector3.up);
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation, target, _turnSpeed * deltaTime);
         }
