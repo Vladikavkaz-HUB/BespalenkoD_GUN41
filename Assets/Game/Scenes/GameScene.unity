@@ -2659,6 +2659,78 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 903340191}
   m_SourcePrefab: {fileID: 100100000, guid: cd619205172d94e9da495487ce47f317, type: 3}
+--- !u!1001 &7937842794710252313
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774690290066127629, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 939997535140723297, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      propertyPath: m_Name
+      value: Ranged Enemy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 939997535140723297, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 903340193}
+  m_SourcePrefab: {fileID: 100100000, guid: cd619205172d94e9da495487ce47f317, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2677,6 +2749,7 @@ SceneRoots:
   - {fileID: 6692321923049433841}
   - {fileID: 717184365}
   - {fileID: 7937842794710252312}
+  - {fileID: 7937842794710252313}
   - {fileID: 1372777066}
   - {fileID: 1718156791}
   - {fileID: 1848221348}
@@ -2758,3 +2831,27 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   _target: {fileID: 903340189}
+--- !u!1 &903340192 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 939997535140723297, guid: cd619205172d94e9da495487ce47f317, type: 3}
+  m_PrefabInstance: {fileID: 7937842794710252313}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &903340193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903340192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3724f317401742439e1dd2907511bbbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _target: {fileID: 903340189}
+  _ranged: 1
+  _attackRange: 9
+  _attackDamage: 6
+  _awarenessRadius: 13
+  _windup: 0.65
+  _recovery: 1.3

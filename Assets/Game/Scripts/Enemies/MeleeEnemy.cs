@@ -17,11 +17,15 @@ public sealed class MeleeEnemy : MonoBehaviour
     [SerializeField, Min(0.01f)] private float _windup = 0.45f;
     [SerializeField, Min(0.01f)] private float _recovery = 0.75f;
 
+    [SerializeField] private bool _ranged;
+    [SerializeField, Min(1)] private int _burstSize = 3;
+    [SerializeField, Min(0.01f)] private float _burstInterval = 0.16f;
+
     private NavMeshAgent _agent;
     private EnemyStateMachine _machine;
     private EnemyIdle _idle;
     private EnemyChase _chase;
-    private EnemyAttack _attack;
+    private IEnemyState _attack;
     private Coroutine _attackCycle;
     private Vector3 _lastSeen;
     private float _nextScan;
@@ -41,7 +45,7 @@ public sealed class MeleeEnemy : MonoBehaviour
         _machine = new EnemyStateMachine();
         _idle = new EnemyIdle(this);
         _chase = new EnemyChase(this);
-        _attack = new EnemyAttack(this);
+        _attack = _ranged ? (IEnemyState)new EnemyRangedAttack(this) : new EnemyAttack(this);
     }
 
     private void OnEnable()
@@ -125,11 +129,20 @@ public sealed class MeleeEnemy : MonoBehaviour
     {
         var windup = new WaitForSeconds(_windup);
         var recovery = new WaitForSeconds(_recovery);
+        var burstDelay = new WaitForSeconds(_burstInterval);
+        int hitsPerAttack = _ranged ? _burstSize : 1;
         while (HasLivingTarget)
         {
             yield return windup;
-            if (IsInAttackRange && DetectTarget())
+            for (int shot = 0; shot < hitsPerAttack; shot++)
+            {
+                if (!IsInAttackRange || !DetectTarget())
+                    break;
+
                 _target.ApplyDamage(_attackDamage);
+                if (shot + 1 < hitsPerAttack)
+                    yield return burstDelay;
+            }
             yield return recovery;
         }
 
