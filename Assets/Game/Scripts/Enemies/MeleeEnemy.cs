@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.AI.Navigation;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public sealed class MeleeEnemy : MonoBehaviour
@@ -56,6 +57,34 @@ public sealed class MeleeEnemy : MonoBehaviour
         Idle();
     }
 
+    private void Start()
+    {
+        if (!TryFindStart(out NavMeshHit start))
+        {
+            foreach (NavMeshSurface surface in NavMeshSurface.activeSurfaces)
+                if (surface.agentTypeID == _agent.agentTypeID)
+                    surface.BuildNavMesh();
+
+            if (!TryFindStart(out start))
+            {
+                Debug.LogError("No navigation surface near " + name, this);
+                enabled = false;
+                return;
+            }
+        }
+
+        transform.position = start.position + Vector3.up * _agent.baseOffset;
+        _agent.enabled = true;
+        StopMoving();
+    }
+
+    private bool TryFindStart(out NavMeshHit hit) =>
+        NavMesh.SamplePosition(transform.position, out hit, 3f, new NavMeshQueryFilter
+        {
+            agentTypeID = _agent.agentTypeID,
+            areaMask = _agent.areaMask
+        });
+
     private void Update()
     {
         if (Time.time >= _nextScan)
@@ -68,7 +97,7 @@ public sealed class MeleeEnemy : MonoBehaviour
                 _rememberUntil = Time.time + _memoryDuration;
             }
 
-            if (HasKnownTarget && _agent.isOnNavMesh && !_agent.isStopped)
+            if (HasKnownTarget && _agent.enabled && _agent.isOnNavMesh && !_agent.isStopped)
                 _agent.SetDestination(_lastSeen);
         }
 
@@ -95,7 +124,7 @@ public sealed class MeleeEnemy : MonoBehaviour
 
     internal void MoveTowardsLastSeen()
     {
-        if (!_agent.isOnNavMesh || !_agent.isStopped)
+        if (!_agent.enabled || !_agent.isOnNavMesh || !_agent.isStopped)
             return;
 
         _agent.isStopped = false;
@@ -104,7 +133,7 @@ public sealed class MeleeEnemy : MonoBehaviour
 
     internal void StopMoving()
     {
-        if (_agent.isOnNavMesh)
+        if (_agent.enabled && _agent.isOnNavMesh)
             _agent.isStopped = true;
     }
 
