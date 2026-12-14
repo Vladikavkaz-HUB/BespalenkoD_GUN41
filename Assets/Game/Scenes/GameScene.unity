@@ -1909,6 +1909,7 @@ GameObject:
   - component: {fileID: 1718156790}
   - component: {fileID: 1718156789}
   - component: {fileID: 1718156788}
+  - component: {fileID: 1718156799}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2295,7 +2296,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Ammo: 30/90'
+  m_text: 'Pistol: 12 / INF'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2577,6 +2578,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 903340187}
+    - targetCorrespondingSourceObject: {fileID: 2262769606112931993, guid: fcc84f500053c402b8453d22f336b467,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 903340188}
   m_SourcePrefab: {fileID: 100100000, guid: fcc84f500053c402b8453d22f336b467, type: 3}
 --- !u!1001 &7937842794710252312
 PrefabInstance:
@@ -2681,3 +2686,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c12fce8894473eb04d6a69b59ccae4, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!114 &903340188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903340182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d714c15869b4e1281780e44184dc1be, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _config: {fileID: 11400000, guid: e4917509a03a4a86aec7b56e7ea9d607, type: 2}
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+--- !u!114 &1718156799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718156790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8165e72babb45598dad5ae96bcf08f4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _pistol: {fileID: 903340188}
+  _ammoText: {fileID: 1929288596}
+  _killText: {fileID: 2142266214}

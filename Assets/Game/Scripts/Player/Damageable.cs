@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public sealed class Damageable : MonoBehaviour
+{
+    [SerializeField, Min(1)] private int _maximumHealth = 100;
+
+    public int Health { get; private set; }
+
+    private void OnEnable() => Health = _maximumHealth;
+
+    public bool ApplyDamage(int damage)
+    {
+        if (Health == 0 || damage <= 0)
+            return false;
+
+        Health = Mathf.Max(0, Health - damage);
+        if (Health > 0)
+            return false;
+
+        gameObject.SetActive(false);
+        return true;
+    }
+}
