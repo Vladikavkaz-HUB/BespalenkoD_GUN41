@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7099049bd5ac4a4cac21eaa86fc82463, type: 3}
+  m_Name: Rail
+  m_EditorClassIdentifier:
+  _displayName: Rail
+  _pattern: {fileID: 11400000, guid: 03ca9390000143b9b385b3bd5317de28, type: 2}
+  _damage: 85
+  _magazineSize: 5
+  _shotInterval: 0.95
+  _reloadDuration: 1.4
+  _range: 90

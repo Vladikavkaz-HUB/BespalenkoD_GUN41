@@ -8,6 +8,12 @@ public sealed class WeaponConfig : ScriptableObject
     [SerializeField, Min(0.01f)] private float _reloadDuration = 0.8f;
     [SerializeField, Min(0.1f)] private float _range = 75f;
 
+    [SerializeField] private string _displayName = "Pistol";
+    [SerializeField] private WeaponPattern _pattern;
+
+    public string DisplayName => _displayName;
+    public WeaponPattern Pattern => _pattern;
+
     public int Damage => _damage;
     public int MagazineSize => _magazineSize;
     public float ShotInterval => _shotInterval;

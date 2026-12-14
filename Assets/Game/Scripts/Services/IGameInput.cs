@@ -7,6 +7,8 @@ public interface IGameInput
     bool IsAiming { get; }
     bool FirePressed { get; }
     bool ReloadPressed { get; }
+    bool MeleePressed { get; }
+    int WeaponSlot { get; }
     bool CaptureCursorPressed { get; }
     bool ReleaseCursorPressed { get; }
 }

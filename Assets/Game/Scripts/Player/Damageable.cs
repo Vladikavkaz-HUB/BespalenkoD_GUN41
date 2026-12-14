@@ -11,6 +11,16 @@ public sealed class Damageable : MonoBehaviour
 
     private void OnEnable() => Health = _maximumHealth;
 
+    public bool RestoreHealth(int amount)
+    {
+        if (Health == 0 || Health >= _maximumHealth || amount <= 0)
+            return false;
+
+        Health = Mathf.Min(_maximumHealth, Health + amount);
+        HealthChanged?.Invoke(Health);
+        return true;
+    }
+
     public bool ApplyDamage(int damage)
     {
         if (Health == 0 || damage <= 0)

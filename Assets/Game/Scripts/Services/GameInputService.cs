@@ -11,6 +11,8 @@ public sealed class GameInputService : IGameInput, IInitializable, IDisposable
     private readonly InputAction _aim;
     private readonly InputAction _fire;
     private readonly InputAction _reload;
+    private readonly InputAction _melee;
+    private readonly InputAction[] _slots = new InputAction[5];
     private readonly InputAction _captureCursor;
     private readonly InputAction _releaseCursor;
 
@@ -21,6 +23,9 @@ public sealed class GameInputService : IGameInput, IInitializable, IDisposable
         _look = _playerMap.FindAction("Look", throwIfNotFound: true);
         _aim = _playerMap.FindAction("Aim", throwIfNotFound: true);
         _fire = _playerMap.FindAction("Fire", throwIfNotFound: true);
+        _melee = _playerMap.FindAction("Melee", throwIfNotFound: true);
+        for (int i = 0; i < _slots.Length; i++)
+            _slots[i] = _playerMap.FindAction($"Weapon{i + 1}", throwIfNotFound: true);
         _reload = _playerMap.FindAction("Reload", throwIfNotFound: true);
         _captureCursor = _playerMap.FindAction("CaptureCursor", throwIfNotFound: true);
         _releaseCursor = _playerMap.FindAction("ReleaseCursor", throwIfNotFound: true);
@@ -28,6 +33,11 @@ public sealed class GameInputService : IGameInput, IInitializable, IDisposable
 
     public Vector2 Move => _move.ReadValue<Vector2>();
     public Vector2 Look => _look.ReadValue<Vector2>();
+    public bool MeleePressed => _melee.WasPressedThisFrame();
+    public int WeaponSlot => Array.FindIndex(_slots, SlotPressed);
+
+    private static bool SlotPressed(InputAction action) => action.WasPressedThisFrame();
+
     public bool FirePressed => _fire.WasPressedThisFrame();
     public bool ReloadPressed => _reload.WasPressedThisFrame();
     public bool IsAiming => Cursor.lockState == CursorLockMode.Locked && _aim.IsPressed();

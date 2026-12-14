@@ -10,6 +10,9 @@ public sealed class CombatHud : MonoBehaviour
     [SerializeField] private Damageable _playerHealth;
     [SerializeField] private TMP_Text _healthText;
 
+    internal PlayerPistol Weapon => _pistol;
+    internal Damageable PlayerHealth => _playerHealth;
+
     private void OnEnable()
     {
         _playerHealth.HealthChanged += ShowHealth;
@@ -26,15 +29,21 @@ public sealed class CombatHud : MonoBehaviour
 
     private void Start() => ShowHealth(_playerHealth.Health);
 
-    private void ShowHealth(int health) => _healthText.SetText("HP: {0}", health);
+    private void ShowHealth(int health)
+    {
+        _healthText.SetText("HP: {0}", health);
+    }
 
     private void ShowAmmo(int rounds, bool reloading)
     {
         if (reloading)
             _ammoText.text = "Reloading...";
         else
-            _ammoText.SetText("Pistol: {0} / INF", rounds);
+            _ammoText.text = $"{_pistol.WeaponName}: {rounds} / {_pistol.ReserveLabel}";
     }
 
-    private void ShowKills(int kills) => _killText.SetText("Kills: {0}", kills);
+    private void ShowKills(int kills)
+    {
+        _killText.SetText("Kills: {0}", kills);
+    }
 }

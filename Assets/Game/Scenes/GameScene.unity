@@ -1910,6 +1910,8 @@ GameObject:
   - component: {fileID: 1718156789}
   - component: {fileID: 1718156788}
   - component: {fileID: 1718156799}
+  - component: {fileID: 1718156801}
+  - component: {fileID: 1718156803}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2780,6 +2782,11 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   _config: {fileID: 11400000, guid: e4917509a03a4a86aec7b56e7ea9d607, type: 2}
+  _additionalWeapons:
+  - {fileID: 11400000, guid: 9a10e863952240809f2ca3500aa99d6e, type: 2}
+  - {fileID: 11400000, guid: 024565bc1fdb4044a451f65db3985b7c, type: 2}
+  - {fileID: 11400000, guid: 07e4a48d63ef4485b5f67cfdc0a7da22, type: 2}
+  - {fileID: 11400000, guid: 9bc924c15ecf4967ab900fec731e6c92, type: 2}
   _hitMask:
     serializedVersion: 2
     m_Bits: 4294967291
@@ -2855,3 +2862,27 @@ MonoBehaviour:
   _awarenessRadius: 13
   _windup: 0.65
   _recovery: 1.3
+--- !u!114 &1718156801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718156790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094ebc073d714c5ca75cd470a192e214, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &1718156803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718156790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b90e9f770640a88a0aa7f85ce0c95e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
