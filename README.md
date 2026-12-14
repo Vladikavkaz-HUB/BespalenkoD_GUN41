@@ -2,11 +2,11 @@
 
 Трёхмерный прототип шашек для двух игроков за одним компьютером. Светлые шашки ходят первыми. Поле 8 × 8, обе стороны начинают с 12 шашками.
 
-Учебный репозиторий — [Vladikavkaz-HUB/BespalenkoD_GUN41](https://github.com/Vladikavkaz-HUB/BespalenkoD_GUN41). Ветка для сдачи — `Tactics`.
+Учебный репозиторий — [Vladikavkaz-HUB/BespalenkoD_GUN41](https://github.com/Vladikavkaz-HUB/BespalenkoD_GUN41). Ветка для сдачи — `Tactics`. Она ответвлена от `Unity3D-main`, созданной для этой работы из стандартного шаблона Unity 3D.
 
 ## Запуск
 
-Откройте корневую папку проекта в Unity 2022.3.62f3. Откройте сцену `Assets/Scenes/Checkers.unity` и нажмите **Play**. Для сборки под Windows выберите **Tactics → Build Windows x64**. Запустите `Builds/Windows/CheckersTactics.exe`, сохранив рядом остальные файлы сборки.
+Откройте корневую папку проекта в Unity 2022.3.62f3. Откройте сцену `Assets/Scenes/Checkers.unity` и нажмите **Play**. Для сборки откройте **File → Build Settings**. В списке сцен должна быть только `Checkers`. Выберите **Windows, Mac, Linux** и нужную платформу, переключите её через **Switch Platform** и нажмите **Build**.
 
 | Управление | Действие |
 |---|---|
@@ -27,3 +27,5 @@
 Взаимодействие с полем реализовано через команду `CheckersCommand` с интерфейсом `IGameplayCommand`. Состояние клеток и правила ходов находятся в `BoardState`. Контроллеры обрабатывают ввод, показывают ход и обновляют панель игрока.
 
 Доска, шашки, материалы и игровой интерфейс созданы для проекта. Для просмотра логов подключён [In-game Debug Console](https://github.com/yasirkula/UnityIngameDebugConsole/tree/v1.9.1) по лицензии MIT. Консоль использует стандартные ресурсы пакета [TextMesh Pro 3.0.6](https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.0/manual/index.html). Клавиатура и мышь обрабатываются пакетом Unity Input System.
+
+Сцена и префаб перенесены из ранее подготовленного прототипа, где использовался редакторский генератор. В этой ветке генератор отключён удалением его скриптов. Перенос не является ручной сборкой.
