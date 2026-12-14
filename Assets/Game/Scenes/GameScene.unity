@@ -1914,6 +1914,7 @@ GameObject:
   - component: {fileID: 1718156801}
   - component: {fileID: 1718156802}
   - component: {fileID: 1718156803}
+  - component: {fileID: 1718156804}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2913,3 +2914,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9b90e9f770640a88a0aa7f85ce0c95e, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!114 &1718156804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718156790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4075a8375efc46fe819dd0ae2ed4df5e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _enemies:
+  - {fileID: 903340191}
+  - {fileID: 903340193}

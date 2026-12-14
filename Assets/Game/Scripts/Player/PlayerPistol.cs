@@ -29,6 +29,10 @@ public sealed class PlayerPistol : MonoBehaviour
     private bool[] _unlocked;
     private int _slot;
     private Coroutine _attack;
+    private Animation _meleeAnimation;
+    private AnimationClip _meleeClip;
+    private bool _meleePending;
+    private const string MeleeClipName = "MeleeSwing";
     private IGameInput _input;
     private Transform _view;
     private Coroutine _reload;
@@ -49,6 +53,7 @@ public sealed class PlayerPistol : MonoBehaviour
 
     private void Start()
     {
+        PrepareMeleeAnimation();
         _current = _config;
         _magazines = new int[_additionalWeapons.Length + 1];
         _reserves = new int[_magazines.Length];
@@ -74,13 +79,13 @@ public sealed class PlayerPistol : MonoBehaviour
         if (slot >= 0 && slot < _magazines.Length && slot != _slot && _unlocked[slot])
             Select(slot);
 
-        if (_reload != null || _attack != null)
+        if (_reload != null || _attack != null || _meleePending)
             return;
 
         if (_input.MeleePressed && Time.time >= _nextShot)
         {
             _nextShot = Time.time + _meleeCooldown;
-            Strike();
+            _meleePending = _meleeAnimation.Play(MeleeClipName);
             return;
         }
 
@@ -258,7 +263,37 @@ public sealed class PlayerPistol : MonoBehaviour
         }
     }
 
-    private void Strike()
+    private void PrepareMeleeAnimation()
+    {
+        Transform holder = transform.Find("WeaponHolder");
+        if (holder == null)
+            throw new InvalidOperationException("The Player prefab has no WeaponHolder.");
+
+        _meleeAnimation = gameObject.AddComponent<Animation>();
+        _meleeAnimation.playAutomatically = false;
+        _meleeClip = new AnimationClip { name = MeleeClipName, legacy = true, wrapMode = WrapMode.Once };
+        float x = holder.localPosition.x;
+        float z = holder.localPosition.z;
+        _meleeClip.SetCurve("WeaponHolder", typeof(Transform), "localPosition.x",
+            new AnimationCurve(new Keyframe(0f, x), new Keyframe(0.10f, x - 0.18f),
+                new Keyframe(0.20f, x + 0.23f), new Keyframe(0.36f, x)));
+        _meleeClip.SetCurve("WeaponHolder", typeof(Transform), "localPosition.z",
+            new AnimationCurve(new Keyframe(0f, z), new Keyframe(0.10f, z - 0.22f),
+                new Keyframe(0.20f, z + 0.40f), new Keyframe(0.36f, z)));
+        _meleeClip.AddEvent(new AnimationEvent { time = 0.20f, functionName = nameof(Strike) });
+        _meleeAnimation.AddClip(_meleeClip, MeleeClipName);
+    }
+
+    public void Strike()
+    {
+        if (!_meleePending)
+            return;
+
+        _meleePending = false;
+        ApplyMeleeDamage();
+    }
+
+    private void ApplyMeleeDamage()
     {
         int count = Physics.OverlapSphereNonAlloc(transform.position, _meleeRange, _nearby,
             _hitMask, QueryTriggerInteraction.Ignore);
@@ -302,7 +337,17 @@ public sealed class PlayerPistol : MonoBehaviour
         AmmoChanged?.Invoke(_rounds, false);
     }
 
-    private void OnDisable() => CancelActions();
+    private void OnDisable()
+    {
+        _meleePending = false;
+        CancelActions();
+    }
+
+    private void OnDestroy()
+    {
+        if (_meleeClip != null)
+            Destroy(_meleeClip);
+    }
 
     private void CancelActions()
     {

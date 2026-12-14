@@ -6,6 +6,10 @@ using Zenject;
 public sealed class GameInputService : IGameInput, IInitializable, IDisposable
 {
     private readonly InputActionMap _playerMap;
+    private readonly InputAction _jump;
+    private readonly InputAction _sprint;
+    private readonly InputAction _crouch;
+    private readonly InputAction _map;
     private readonly InputAction _move;
     private readonly InputAction _look;
     private readonly InputAction _aim;
@@ -19,6 +23,10 @@ public sealed class GameInputService : IGameInput, IInitializable, IDisposable
     public GameInputService(InputActionAsset actions)
     {
         _playerMap = actions.FindActionMap("Player", throwIfNotFound: true);
+        _jump = _playerMap.FindAction("Jump", throwIfNotFound: true);
+        _sprint = _playerMap.FindAction("Sprint", throwIfNotFound: true);
+        _crouch = _playerMap.FindAction("Crouch", throwIfNotFound: true);
+        _map = _playerMap.FindAction("Map", throwIfNotFound: true);
         _move = _playerMap.FindAction("Move", throwIfNotFound: true);
         _look = _playerMap.FindAction("Look", throwIfNotFound: true);
         _aim = _playerMap.FindAction("Aim", throwIfNotFound: true);
@@ -31,6 +39,10 @@ public sealed class GameInputService : IGameInput, IInitializable, IDisposable
         _releaseCursor = _playerMap.FindAction("ReleaseCursor", throwIfNotFound: true);
     }
 
+    public bool JumpPressed => _jump.WasPressedThisFrame();
+    public bool SprintHeld => _sprint.IsPressed();
+    public bool CrouchHeld => _crouch.IsPressed();
+    public bool MapPressed => _map.WasPressedThisFrame();
     public Vector2 Move => _move.ReadValue<Vector2>();
     public Vector2 Look => _look.ReadValue<Vector2>();
     public bool MeleePressed => _melee.WasPressedThisFrame();

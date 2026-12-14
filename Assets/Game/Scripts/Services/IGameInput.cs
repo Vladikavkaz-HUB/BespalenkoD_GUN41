@@ -11,4 +11,8 @@ public interface IGameInput
     int WeaponSlot { get; }
     bool CaptureCursorPressed { get; }
     bool ReleaseCursorPressed { get; }
+    bool JumpPressed { get; }
+    bool SprintHeld { get; }
+    bool CrouchHeld { get; }
+    bool MapPressed { get; }
 }
