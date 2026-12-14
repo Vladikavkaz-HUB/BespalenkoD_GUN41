@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Checkers.unity
+    guid: aa7a6655233ee424b97b943cc6fc500f
   m_configObjects: {}

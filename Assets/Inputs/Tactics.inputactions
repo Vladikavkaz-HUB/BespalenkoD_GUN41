@@ -1,0 +1,26 @@
+{
+    "name": "Tactics",
+    "maps": [
+        {
+            "name": "Board",
+            "id": "143b6007-5252-4c4a-86fc-ca65b2cd51b1",
+            "actions": [
+                { "name": "Select", "type": "PassThrough", "id": "93834578-265d-4108-843c-ab050afe242e", "expectedControlType": "Button" },
+                { "name": "Cancel", "type": "Button", "id": "e8494640-6a3b-41ed-ab29-d6cf08ecb0f4", "expectedControlType": "Button" },
+                { "name": "Confirm", "type": "Button", "id": "1157dbba-7e44-4ad0-9fe5-dd8cd61fdddf", "expectedControlType": "Button" },
+                { "name": "Restart", "type": "Button", "id": "e0983122-2e52-464a-8faa-0ec977212041", "expectedControlType": "Button" },
+                { "name": "Point", "type": "PassThrough", "id": "1292b2c2-d259-42af-b18a-16a5d93347d6", "expectedControlType": "Vector2" },
+                { "name": "Scroll", "type": "PassThrough", "id": "51b4ccc9-7abf-4f75-b9d6-4d2524d13310", "expectedControlType": "Vector2" }
+            ],
+            "bindings": [
+                { "id": "1824722a-bba3-47b6-a105-50acefe77c45", "path": "<Mouse>/leftButton", "action": "Select" },
+                { "id": "c0f1b1cf-b1af-40f3-9167-55bc714b3821", "path": "<Keyboard>/escape", "action": "Cancel" },
+                { "id": "0cc7fb13-8c4e-4ab9-9b40-3d25527bb077", "path": "<Keyboard>/space", "action": "Confirm" },
+                { "id": "51ed3512-9bde-4f73-b69b-d64fa34e84bb", "path": "<Keyboard>/tab", "action": "Restart" },
+                { "id": "5fc0b205-d0da-46c9-92c7-46181a8b31e4", "path": "<Mouse>/position", "action": "Point" },
+                { "id": "fba2f966-af83-4d65-b143-1c9625bade64", "path": "<Mouse>/scroll", "action": "Scroll" }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dde14cb202bd4a288511e99e9b726ad, type: 3}
+  m_Name: TablePalette
+  m_EditorClassIdentifier: 
+  LightSquare: {fileID: 2100000, guid: f689cf662f8b2422fbc597142644ee4e, type: 2}
+  DarkSquare: {fileID: 2100000, guid: 0d2dc093bf06440349d19017ac8c7599, type: 2}
+  Candidate: {fileID: 2100000, guid: 072a9f65f506547fb9de22a83be46bf1, type: 2}
+  Destination: {fileID: 2100000, guid: e7ec00e7b887845ad9b9e236c609ca53, type: 2}
+  Selected: {fileID: 2100000, guid: b0eec181f39c7448bb0f3af591cf302f, type: 2}
+  Pending: {fileID: 2100000, guid: 43d186ef60d0f4ba88925ddce36be5c3, type: 2}
+  Ivory: {fileID: 2100000, guid: e35f77a24b83242909cf52d98ba7dd87, type: 2}
+  Charcoal: {fileID: 2100000, guid: 6098b66c87b0e4d7e9e9e0726bf44fb2, type: 2}
+  Brass: {fileID: 2100000, guid: ab6ed574d10bb47a9b4d3d6df4b25329, type: 2}
