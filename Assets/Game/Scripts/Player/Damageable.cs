@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 
 public sealed class Damageable : MonoBehaviour
 {
     [SerializeField, Min(1)] private int _maximumHealth = 100;
+
+    public event Action<int> HealthChanged;
 
     public int Health { get; private set; }
 
@@ -14,6 +17,7 @@ public sealed class Damageable : MonoBehaviour
             return false;
 
         Health = Mathf.Max(0, Health - damage);
+        HealthChanged?.Invoke(Health);
         if (Health > 0)
             return false;
 

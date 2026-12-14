@@ -2582,6 +2582,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 903340188}
+    - targetCorrespondingSourceObject: {fileID: 2262769606112931993, guid: fcc84f500053c402b8453d22f336b467,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 903340189}
   m_SourcePrefab: {fileID: 100100000, guid: fcc84f500053c402b8453d22f336b467, type: 3}
 --- !u!1001 &7937842794710252312
 PrefabInstance:
@@ -2649,7 +2653,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 939997535140723297, guid: cd619205172d94e9da495487ce47f317,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 903340191}
   m_SourcePrefab: {fileID: 100100000, guid: cd619205172d94e9da495487ce47f317, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -2717,3 +2725,36 @@ MonoBehaviour:
   _pistol: {fileID: 903340188}
   _ammoText: {fileID: 1929288596}
   _killText: {fileID: 2142266214}
+  _playerHealth: {fileID: 903340189}
+  _healthText: {fileID: 1892883146}
+--- !u!114 &903340189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903340182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0d9736acaf4109877221968e8c0b51, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _maximumHealth: 100
+--- !u!1 &903340190 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 939997535140723297, guid: cd619205172d94e9da495487ce47f317, type: 3}
+  m_PrefabInstance: {fileID: 7937842794710252312}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &903340191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903340190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3724f317401742439e1dd2907511bbbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _target: {fileID: 903340189}
